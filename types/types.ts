@@ -1,5 +1,5 @@
 export interface Zone {
-  id: string
+  zoneId: string
   name: string
   categoryId: string 
   gateIds: string[]

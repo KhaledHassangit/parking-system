@@ -24,7 +24,6 @@ export default function ControlPanelPage() {
   const { zones, isLoading: zonesLoading, toggleZone } = useZoneControl()
   const { data: categories, isLoading: categoriesLoading } = useGetCategoriesQuery()
   const [updateCategory] = useUpdateCategoryMutation()
-
   const handleRateUpdate = async (categoryId: string, rateNormal: number, rateSpecial: number) => {
     try {
       await updateCategory({
@@ -95,7 +94,7 @@ export default function ControlPanelPage() {
                   <div className="space-y-4">
                     {zones.map((zone) => (
                       <div
-                        key={zone.id}
+                        key={zone.zoneId}
                         className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
                       >
                         <div className="flex items-center gap-4">
@@ -126,7 +125,7 @@ export default function ControlPanelPage() {
                           </Badge>
                           <Switch
                             checked={zone.open}
-                            onCheckedChange={(checked) => toggleZone(zone.id, checked)}
+                            onCheckedChange={(checked) => toggleZone(zone?.zoneId, checked)}
                             className="data-[state=checked]:bg-green-600"
                           />
                         </div>
